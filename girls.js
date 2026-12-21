@@ -554,7 +554,7 @@ function craft(){
  if(!e.querySelector('.mgsheet'))return false;
  e.dataset.craft='1';e.classList.add('mgc');e.classList.remove('mgb');
  var bg=e.querySelector('.mgbg');
- if(bg){bg.innerHTML='<i class="mggrain" style="position:absolute;inset:0;pointer-events:none"></i><i class="mgvig" style="position:absolute;inset:0;pointer-events:none"></i><i class="mgsky" style="position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none"></i>'}
+ if(bg){bg.innerHTML='<i class="mggrain" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></i><i class="mgvig" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></i><i class="mgsky" style="position:absolute;left:0;bottom:0;width:100%;height:150px;pointer-events:none"></i>'}
  var img=e.querySelector('.mglogo');
  if(img){var w=document.createElement('div');w.innerHTML=MARK;var svg=w.firstChild;img.parentNode.replaceChild(svg,img)}
  return true;
