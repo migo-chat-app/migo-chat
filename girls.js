@@ -434,7 +434,7 @@ var CSS=[
 '#entry.mg .mgh small{display:block;font-size:12.5px;font-weight:400;color:#a9c3b8;margin-top:4px}',
 '#entry.mg #eg{width:100%;background:#fff;color:#14231d;border:0;border-radius:16px;padding:14px 16px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 22px rgba(0,0,0,.25)}',
 '#entry.mg #ea{width:100%;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:13px 16px;font-size:15.5px;margin-top:10px}',
-'#entry.mg .mgform{display:none;margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px}',
+'#entry.mg .mgnote{font-size:11.5px;color:#8fa89e;line-height:1.7;text-align:center;margin-top:9px}','#entry.mg .mgform{display:none;margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px}',
 '#entry.mg .mgform.on{display:block}',
 '#entry.mg .mgrow{display:flex;gap:10px}',
 '#entry.mg .mgf{flex:1;min-width:0}',
@@ -472,7 +472,7 @@ function build(){
  form.innerHTML='<div class="mgrow"><div class="mgf"><label>اسمك</label><input id="mggn" maxlength="30" placeholder="اكتب اسمك" autocomplete="nickname"></div>'+
   '<div class="mgf a"><label>سنّك</label><input id="mgga" inputmode="numeric" type="number" min="18" max="99" placeholder="18+"></div></div>'+
   '<button type="button" class="mggo" id="mggo">يلا ندخل</button><div class="mge" id="mgge"></div>';
- sheet.appendChild(h);sheet.appendChild(eg);sheet.appendChild(ea);sheet.appendChild(form);sheet.appendChild(fine);
+ var note=document.createElement('div');note.className='mgnote';note.textContent='الحساب بيفضل على المتصفح ده، لو مسحت بيانات الموقع أو غيّرت الموبايل مش هترجعله.';sheet.appendChild(h);sheet.appendChild(eg);sheet.appendChild(ea);sheet.appendChild(note);sheet.appendChild(form);sheet.appendChild(fine);
  wrap.appendChild(hero);wrap.appendChild(sheet);
  e.innerHTML='';e.appendChild(bg);e.appendChild(wrap);
  ea.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation();form.classList.add('on');try{q('mggn').focus()}catch(x){}},true);
