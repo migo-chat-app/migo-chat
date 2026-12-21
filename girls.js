@@ -396,3 +396,15 @@ window.rcRender=mRender;window.renderPeople=pRender;
 setTimeout(function(){try{liveLoad();friLoad();rcRender()}catch(e){}},1500);
 setInterval(function(){try{liveLoad();if(FLT!=='all')mRender()}catch(e){}},60000);
 })();
+/* v17: the header status line must not keep a new-message notice forever */
+(function(){try{
+ var st=document.getElementById('st');if(!st)return;
+ var last='';
+ function clearSoon(){setTimeout(function(){try{if(st.textContent===last)st.textContent=''}catch(e){}},6000)}
+ var mo=new MutationObserver(function(){
+  var t=st.textContent||'';
+  if(t.indexOf('رسالة جديدة')>=0||t.indexOf('جاتلك')>=0){if(t!==last){last=t;clearSoon()}}
+  else{last=''}
+ });
+ mo.observe(st,{childList:true,characterData:true,subtree:true});
+}catch(e){}})();
