@@ -447,7 +447,7 @@ var CSS=[
 '#entry.mg .mgfine{font-size:11.5px;color:#93aca2;line-height:1.8;text-align:center;margin-top:12px}',
 '#entry.mg .mgfine a{color:#cfe3da}',
 '#entry.mg .mgskip{display:block;width:100%;background:none;border:0;color:#8fa89e;font-size:12.5px;padding:10px 0 0}',
-'body.mgbg{background:#0b241c!important}',
+'#entry.mg.mgb{background:#07231a!important}','#entry.mg.mgb .mgbg:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 118%,rgba(255,209,102,.32) 0%,rgba(255,209,102,0) 62%),radial-gradient(70% 50% at 16% -8%,#1e6b4f 0%,rgba(30,107,79,0) 66%),linear-gradient(180deg,#0a2c21 0%,#061d16 100%)}','#entry.mg.mgb .mgbg:after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 1px,transparent 1px 9px);opacity:.55}','#entry.mg.mgb .mgring{display:none}','#entry.mg.mgb .mglogo{box-shadow:0 0 0 1px rgba(255,209,102,.5),0 0 46px rgba(255,209,102,.22)}','#entry.mg.mgb .mglogo:after{border-color:rgba(255,209,102,.22)}','#entry.mg.mgb .mgsheet{background:linear-gradient(180deg,rgba(6,26,20,.30),rgba(4,16,12,.95))}','body.mgbg{background:#0b241c!important}',
 'body.mgbg:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 78% 4%,#1c5a45 0%,rgba(28,90,69,0) 62%),linear-gradient(160deg,#0f3529 0%,#0a231b 60%,#071a14 100%)}'
 ].join('');
 var st=document.createElement('style');st.id='mgentrycss';st.textContent=CSS;document.head.appendChild(st);
@@ -457,7 +457,7 @@ function build(){
  var e=q('entry');if(!e||e.dataset.mg)return false;
  var eg=q('eg'),ea=q('ea');
  if(!eg||!ea)return false;
- e.dataset.mg='1';e.classList.add('mg');
+ e.dataset.mg='1';e.classList.add('mg');var v='a';try{var h=(location.hash||'')+(location.search||'');if(/bg=b/.test(h))v='b'}catch(x){}if(v==='b')e.classList.add('mgb');
  var bg=document.createElement('div');bg.className='mgbg';bg.innerHTML='<i class="mgring"></i><i class="mgring b"></i>';
  var wrap=document.createElement('div');wrap.className='mgwrap';
  var hero=document.createElement('div');hero.className='mghero';
