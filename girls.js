@@ -189,7 +189,7 @@ var CSS=[
 '.mgpop{position:absolute;top:56px;left:12px;background:#fff;border-radius:12px;box-shadow:0 6px 22px #0003;z-index:9;overflow:hidden;min-width:160px}',
 '.mgpop button{display:block;width:100%;background:#fff;color:#22312c;border:0;border-radius:0;padding:11px 14px;font-size:14px;text-align:right}',
 '.mgpop button+button{border-top:1px solid #f1f5f3}',
-'#pp .mgwrap{padding:0 0 6px}',
+'#pp .mgwrap{padding:0 0 6px}','#mgbo{display:none!important}','#ppl{display:block!important}',
 '.mgban{display:flex;gap:9px;padding:2px 0 9px}',
 '.mgbc{flex:1;border:0;border-radius:16px;padding:12px 11px;color:#fff;text-align:right;position:relative;overflow:hidden;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}',
 '.mgbc.g1{background:linear-gradient(140deg,#2f9a74,#12503c)}',
