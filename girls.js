@@ -207,7 +207,7 @@ var CSS=[
 '.mgpill{display:flex;align-items:center;gap:5px;background:#eef1f0;color:#3b4a45;border:0;border-radius:18px;padding:7px 12px;font-size:12.5px;font-weight:600}',
 '.mgpill.on{background:#e6f6ee;color:#177a5c}',
 '.mgpill svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
-'.mgr2{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:0;border-radius:14px;padding:9px 11px;text-align:right;box-shadow:0 1px 3px #0001;margin-bottom:8px}',
+'.mgr2{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:0;border-radius:14px;padding:9px 11px 15px;text-align:right;box-shadow:0 1px 3px #0001;margin-bottom:8px}',
 '.mgr2 .mgav{width:50px;height:50px;border-radius:17px}',
 '.mgr2 .mgav .av{border-radius:15px;font-size:18px}',
 '.mgr2 .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}',
@@ -221,7 +221,7 @@ var CSS=[
 '.mgr2 .rb2.wave svg{stroke:#a86a05}',
 '.mgr2 .rb2.call{background:linear-gradient(140deg,#2f9a74,#12503c)}',
 '.mgr2 .rb2.call svg{stroke:#fff}',
-'.mgr2 .rb2 .lb{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;background:#fff;color:#8a9a94;border-radius:7px;padding:0 5px;white-space:nowrap}',
+'.mgr2 .rb2 .lb{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;background:#fff;color:#8a9a94;border-radius:7px;padding:1px 5px;white-space:nowrap;line-height:1.2}',
 '.mgr2 .rb2.call .lb{color:#1f8f66}',
 '.mgtoast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#16241f;color:#fff;font-size:13px;padding:9px 15px;border-radius:12px;z-index:60;box-shadow:0 6px 18px #0004;max-width:86%;text-align:center}'
 ].join('');
