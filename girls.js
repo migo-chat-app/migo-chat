@@ -488,29 +488,31 @@ function build(){
  return true;
 }
 function prefill(){
- var raw=null;try{raw=sessionStorage.getItem('mg_guest')}catch(e){}
- if(!raw)return;var d=null;try{d=JSON.parse(raw)}catch(e){return}
- if(!d||!d.n)return;
  var tries=0;
  var t=setInterval(function(){
   tries++;
+  var raw=null;try{raw=sessionStorage.getItem('mg_guest')}catch(e){}
   var g=q('agegate');
   var visible=g&&g.style.display!=='none';
-  if(visible){
-   var n=q('rgn'),a=q('aga');
-   if(n&&!n.value)n.value=d.n;
-   if(a&&!a.value)a.value=d.a;
-   var skip=q('mgskipgate');
-   if(!skip&&g){
-    skip=document.createElement('button');skip.type='button';skip.id='mgskipgate';skip.className='mgskip';
-    skip.textContent='شوف التطبيق الأول، وأكمل بياناتك بعدين';
-    skip.onclick=function(){g.style.display='none'};
-    var okb=q('agok');if(okb&&okb.parentNode)okb.parentNode.insertBefore(skip,okb.nextSibling);else g.appendChild(skip);
+  if(visible&&raw){
+   var d=null;try{d=JSON.parse(raw)}catch(e){}
+   if(d&&d.n){
+    var n=q('rgn'),a=q('aga');
+    if(n&&!n.value)n.value=d.n;
+    if(a&&!a.value)a.value=d.a;
+    var skip=q('mgskipgate');
+    if(!skip){
+     skip=document.createElement('button');skip.type='button';skip.id='mgskipgate';skip.className='mgskip';
+     skip.textContent='شوف التطبيق الأول، وأكمل بياناتك بعدين';
+     skip.onclick=function(){g.style.display='none'};
+     var okb=q('agok');if(okb&&okb.parentNode)okb.parentNode.insertBefore(skip,okb.nextSibling);else g.appendChild(skip);
+    }
+    clearInterval(t);try{sessionStorage.removeItem('mg_guest')}catch(e){}
+    return;
    }
-   clearInterval(t);try{sessionStorage.removeItem('mg_guest')}catch(e){}
   }
-  if(tries>40)clearInterval(t);
- },700);
+  if(tries>60)clearInterval(t);
+ },600);
 }
 function boot(){ if(!build()){setTimeout(boot,400);return} prefill(); }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
