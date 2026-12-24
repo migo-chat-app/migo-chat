@@ -481,9 +481,9 @@ function build(){
   if(!nm){er.textContent='اكتب اسمك الأول';return}
   if(!a||a<18||a>99){er.textContent='ميجو شات للي عمره 18 سنة أو أكتر. اكتب سنّك صح.';return}
   try{sessionStorage.setItem('mg_guest',JSON.stringify({n:nm,a:a}))}catch(x){}
-  try{window.ENTRY_DONE=true}catch(x){}
-  e.style.display='none';
-  try{if(typeof init==='function')init()}catch(x){}
+  var h=ea.onclick;
+  if(typeof h==='function'){try{h.call(ea)}catch(x){e.style.display='none'}}
+  else{e.style.display='none';try{if(typeof init==='function')init()}catch(x){}}
  };
  return true;
 }
